@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <script src="vendor/html2canvas.min.js"></script>
+<script src="vertical/pack.js"></script>
+<script src="core/rules.js"></script>
+<script src="core/publish.js"></script>
+<script src="vertical/extras.js"></script>
+<link rel="stylesheet" href="core/family.css">
 <style>
   :root{
     /* Detail — Campaigner Studios product palette. Chrome stays dark-mode
@@ -602,7 +607,7 @@
     <datalist id="team-org-history"></datalist>
   </div>
   <div class="grp team-only">
-    <label>Team pay period (Fri&ndash;Thu)</label>
+    <label id="team-week-label">Team pay period (Fri&ndash;Thu)</label>
     <input type="date" id="team-week-start">
   </div>
   <div class="grp team-only">
@@ -687,7 +692,7 @@
 
 <div id="team-main" class="team-only">
   <aside id="team-sidebar">
-    <h3>Team roster (drag into a day)</h3>
+    <h3 id="team-roster-label">Team roster (drag into a day)</h3>
     <div id="team-people-list"></div>
     <button class="btn" id="team-add-person">+ Add person</button>
     <div class="hint">Click a day to open it, then drag a name from here onto the timeline to add a shift. Up to 10 people can be scheduled at once &mdash; overlapping shifts stack side by side automatically. Drag a shift to move it, either edge to resize, or click it to reassign the person or length.</div>
@@ -764,6 +769,7 @@
     <div class="row"><label>Minutes</label><input type="number" id="team-pop-m" min="0" max="59" step="5" value="0"></div>
     <button class="btn primary" id="team-pop-custom-apply">Set length</button>
   </div>
+  <div id="team-pop-extra"></div>
   <div class="row"><button class="btn ghost" id="team-pop-delete" style="color:#e0645a;">Delete shift</button></div>
 </div>
 
@@ -2264,17 +2270,21 @@
      ========================================================= -->
 <script>
 (function(){
-  const MAX_LANES = 10;
+  // Branded builds set these through vertical/pack.js; plain Detail keeps the defaults.
+  const PACK = window.DETAIL_PACK || {};
+  const family = (name, ...args) => { const f = window.DetailFamily; if(f && f[name]) return f[name](...args); };
+  const MAX_LANES = PACK.maxLanes || 10;
   const LANE_MIN_WIDTH = 260; // px — width of the day panel's lane area with 1 person on at once
   const LANE_WIDEN_RATE = 1.10; // panel widens ~10% per additional simultaneous shift (2026-07-21), compounding — see computePanelWidth
   const TIME_COL_W = 78;      // px — matches #team-day-time-col's fixed width in CSS
   const TEAM_ROW_H = 34; // fixed — the day overlay scrolls, so no viewport-fit needed
-  const START_HOUR = 7;
+  const START_HOUR = PACK.startHour == null ? 7 : PACK.startHour;
+  const WEEK_START = PACK.weekStart == null ? 5 : PACK.weekStart; // 0=Sunday; every "Friday" below means this day
   const NUM_DAYS = 7;
   const STORAGE_KEY = "detailTeamState_v1";
   const BACKUP_KEY = "detailTeamState_v1_backup";
   const ORG_HISTORY_KEY = "detailOrgNames_v1"; // shared suggestion list — single mode has its own copy of these helpers, same key on purpose
-  const LEN_OPTIONS = [4,8,12,16];
+  const LEN_OPTIONS = PACK.lengths || [4,8,12,16];
   const TAB_SPAN = 3;
   const DOW = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
 
@@ -2299,7 +2309,7 @@
   function addDays(dateStr, n){ const d=safeDate(dateStr); d.setDate(d.getDate()+n); return toDateStr(d); }
   function snapToFriday(dateStr){
     const d = safeDate(dateStr);
-    const diff = (d.getDay() - 5 + 7) % 7;
+    const diff = (d.getDay() - WEEK_START + 7) % 7;
     d.setDate(d.getDate() - diff);
     return toDateStr(d);
   }
@@ -2356,11 +2366,11 @@
     return {
       version: 1,
       currentWeekStart: snapToFriday(todayStr()),
-      title: "TEAM SCHEDULE",
+      title: (PACK.vocab && PACK.vocab.title) || "TEAM SCHEDULE",
       organization: "",
       supervisorName: "Your Name",
-      supervisorRole: "Site Supervisor",
-      defaultLengthMin: 8*60,
+      supervisorRole: (PACK.vocab && PACK.vocab.lead) || "Site Supervisor",
+      defaultLengthMin: (PACK.defaultLength || 8)*60,
       people: [],
       weeks: {},
       archivedWeeks: {},
@@ -2385,6 +2395,7 @@
   let localSaveTimer = null;
   function save(){
     compactAllLanesInWeek(ensureWeek(state.currentWeekStart));
+    family("changed");
     clearTimeout(localSaveTimer);
     localSaveTimer = setTimeout(writeLocalStorage, 300);
     if(window.teamScheduleAPI && window.teamScheduleAPI.save){
@@ -2425,6 +2436,7 @@
     const snap = JSON.parse(undoStack.pop());
     state.people = snap.people;
     state.weeks = snap.weeks;
+    hideTeamPopover(); // it would still point at the pre-undo shift
     save(); renderAll();
   }
   document.addEventListener("keydown", (e)=>{
@@ -2483,6 +2495,7 @@
     }
     return false;
   }
+  function newShift(s){ family("prepareShift", s); return s; }
   function currentShifts(){ return ensureWeek(state.currentWeekStart).shifts; }
   function setCurrentShifts(arr){ ensureWeek(state.currentWeekStart).shifts = arr; }
   function dayShiftsSorted(dayIndex){ return currentShifts().filter(s=>s.day===dayIndex).sort((a,b)=>a.slot-b.slot); }
@@ -2616,6 +2629,7 @@
     renderMiniWeek();
     renderWeekTabs();
     if(openDayIndex !== null) renderDayLanes();
+    family("changed");
   }
 
   function switchWeek(newFriday){
@@ -2738,7 +2752,9 @@
         save(); renderAll();
       };
 
-      row.appendChild(sw); row.appendChild(name); row.appendChild(rm);
+      row.appendChild(sw); row.appendChild(name);
+      family("personRow", row, p);
+      row.appendChild(rm);
       wrap.appendChild(row);
     });
   }
@@ -2846,7 +2862,7 @@
         }
         if(blockIfLocked()) return;
         pushUndo();
-        currentShifts().push({id:uid(), day:i, slot:desiredSlot, durMin, personId, lane:freeLane});
+        currentShifts().push(newShift({id:uid(), day:i, slot:desiredSlot, durMin, personId, lane:freeLane}));
         save(); renderMiniWeek(); renderWeekTabs();
         if(openDayIndex === i) renderDayLanes();
       });
@@ -2940,7 +2956,7 @@
         if(durMin < 15) break;
         const freeLane = lowestFreeLane(day, slot, durMin, null);
         if(freeLane !== -1){
-          currentShifts().push({id:uid(), day, slot, durMin, personId:armedPersonId, lane:freeLane});
+          currentShifts().push(newShift({id:uid(), day, slot, durMin, personId:armedPersonId, lane:freeLane}));
           save(); renderDayLanes(); renderMiniWeek(); renderWeekTabs();
           return;
         }
@@ -2981,7 +2997,7 @@
         }
         if(blockIfLocked()) return;
         pushUndo();
-        currentShifts().push({id:uid(), day, slot:desiredSlot, durMin, personId, lane:freeLane});
+        currentShifts().push(newShift({id:uid(), day, slot:desiredSlot, durMin, personId, lane:freeLane}));
         save(); renderDayLanes(); renderMiniWeek(); renderWeekTabs();
       });
       lanes.push(lane);
@@ -3017,6 +3033,8 @@
       lenLbl.textContent = fmtLen(shift.durMin);
       el.appendChild(lenLbl);
     }
+
+    family("shiftCard", el, shift, laneCount);
 
     const del = document.createElement("button");
     del.className = "del"; del.textContent = "✕"; del.title = "Delete shift"; del.setAttribute("aria-label", "Delete shift");
@@ -3217,6 +3235,7 @@
     refreshTeamPopoverPeople();
     document.getElementById("team-pop-person").value = shift.personId;
     renderTeamPopoverLen();
+    family("popover", document.getElementById("team-pop-extra"), shift);
 
     // Same smart-positioning logic as single mode's showPopover (see that
     // function for the full explanation) — kept identical on purpose so
@@ -3272,6 +3291,8 @@
       e.target.value = activeTeamShift.personId; // revert the select to what it actually still is
       return;
     }
+    if(blockIfLocked()){ e.target.value = activeTeamShift.personId; return; }
+    pushUndo();
     activeTeamShift.personId = newPersonId;
     save(); renderDayLanes(); renderMiniWeek();
   });
@@ -3291,6 +3312,8 @@
         if(personOverlap(activeTeamShift.day, activeTeamShift.personId, activeTeamShift.slot, durMin, activeTeamShift.id)){
           alert("That length would overlap another shift already assigned to this person."); return;
         }
+        if(blockIfLocked()) return;
+        pushUndo();
         activeTeamShift.durMin = durMin;
         save(); renderDayLanes(); renderMiniWeek(); renderTeamPopoverLen();
       };
@@ -3325,6 +3348,8 @@
     if(personOverlap(activeTeamShift.day, activeTeamShift.personId, activeTeamShift.slot, durMin, activeTeamShift.id)){
       alert("That length would overlap another shift already assigned to this person."); return;
     }
+    if(blockIfLocked()) return;
+    pushUndo();
     activeTeamShift.durMin = durMin;
     save(); renderDayLanes(); renderMiniWeek(); renderTeamPopoverLen();
     document.getElementById("team-pop-custom").classList.remove("open");
@@ -3387,8 +3412,17 @@
   document.getElementById("mode-team-btn").onclick = ()=> setMode(true);
   document.getElementById("mode-single-btn").onclick = ()=> setMode(false);
 
+  // The only way in for core/family.js. Plain Detail never uses it.
+  if(PACK.family) window.__detailTeam = {
+    get state(){ return state; },
+    replaceState(next){ localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); state = load(); undoStack = []; save(); renderAll(); },
+    uid, save, renderAll, pushUndo, blockIfLocked, isWeekLocked, ensureWeek, switchWeek, openDay, setMode, personOverlap, laneConflict,
+    hidePopover: hideTeamPopover, maxLanes: MAX_LANES, weekFor: snapToFriday, today: todayStr
+  };
+
   renderAll();
 })();
 </script>
+<script src="core/family.js"></script>
 </body>
 </html>

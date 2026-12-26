@@ -2,6 +2,9 @@ const { app, BrowserWindow, Menu, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const { safeStorage, net } = require('electron');
+const PACK = require('./vertical/pack.js');
+const { createSync } = require('./core/sync.js');
 
 const DATA_FILE = () => path.join(app.getPath('userData'), 'detail-schedule-data.json');
 const OLD_DATA_FILENAME = 'legacy-schedule-data.json'; // this app's pre-rebrand filename, same userData dir
@@ -104,6 +107,7 @@ function legacyUserDataDir() {
 }
 
 function migrateLegacyUserDataIfNeeded() {
+  if (PACK.family) return; // branded builds never had a legacy version
   try {
     if (fs.existsSync(DATA_FILE())) return; // already has data under the current filename
 
@@ -166,6 +170,32 @@ ipcMain.handle('teamSchedule:save', (event, data) => {
   return true;
 });
 
+// ---------------- Server connector (off until configured) ----------------
+// The access token is encrypted with the OS keychain; if that isn't available
+// we refuse to store it rather than fall back to plain text.
+const SYNC_FILE = () => path.join(app.getPath('userData'), 'sync-config.json');
+const sync = createSync({
+  readConfig() {
+    try {
+      const c = JSON.parse(fs.readFileSync(SYNC_FILE(), 'utf8'));
+      return { baseUrl: c.baseUrl, token: safeStorage.decryptString(Buffer.from(c.token, 'base64')) };
+    } catch (e) { return null; }
+  },
+  writeConfig(cfg) {
+    if (!cfg) { fs.rmSync(SYNC_FILE(), { force: true }); return; }
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('no secure storage');
+    atomicWrite(SYNC_FILE(), JSON.stringify({ baseUrl: cfg.baseUrl, token: safeStorage.encryptString(cfg.token).toString('base64') }));
+  },
+  fetchImpl: (url, opts) => net.fetch(url, opts)
+});
+if (PACK.family) {
+  ipcMain.handle('sync:status', () => sync.status());
+  ipcMain.handle('sync:configure', (e, cfg) => sync.configure(cfg || {}));
+  ipcMain.handle('sync:publish', (e, snap) => sync.publish(snap));
+  ipcMain.handle('sync:pull', (e, orgId, cursor) => sync.pull(String(orgId), cursor ? String(cursor) : ''));
+  ipcMain.handle('sync:decide', (e, orgId, id, status) => sync.decide(String(orgId), String(id), status === 'approved' ? 'approved' : 'declined'));
+}
+
 function buildMenu() {
   const isMac = process.platform === 'darwin';
   const template = [
@@ -209,7 +239,7 @@ function createWindow() {
     height: 1150,
     minWidth: 980,
     minHeight: 640,
-    title: 'Detail',
+    title: PACK.product.name,
     backgroundColor: '#15171b',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -231,7 +261,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   app.setAboutPanelOptions({
-    applicationName: 'Detail',
+    applicationName: PACK.product.name,
     applicationVersion: require('./package.json').version,
     version: require('./package.json').version,
     copyright: `© ${new Date().getFullYear()} Campaigner Studios. All rights reserved.`

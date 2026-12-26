@@ -13,3 +13,13 @@ contextBridge.exposeInMainWorld('teamScheduleAPI', {
   load: () => ipcRenderer.invoke('teamSchedule:load'),
   save: (data) => ipcRenderer.invoke('teamSchedule:save', data)
 });
+
+// Server connector for branded builds. Every call resolves to {ok, ...};
+// plain Detail registers no handlers for these.
+contextBridge.exposeInMainWorld('syncAPI', {
+  status: () => ipcRenderer.invoke('sync:status'),
+  configure: (cfg) => ipcRenderer.invoke('sync:configure', cfg),
+  publish: (snapshot) => ipcRenderer.invoke('sync:publish', snapshot),
+  pull: (orgId, cursor) => ipcRenderer.invoke('sync:pull', orgId, cursor),
+  decide: (orgId, id, status) => ipcRenderer.invoke('sync:decide', orgId, id, status)
+});
