@@ -1,7 +1,7 @@
 {
-  "name": "detail",
+  "name": "caredetail",
   "version": "0.85.0",
-  "description": "Detail — a weekly shift-scheduling product by Campaigner Studios. Draggable shift planner with screenshot export.",
+  "description": "CareDetail: classroom staffing and ratios for childcare centers, by Campaigner Studios.",
   "main": "main.js",
   "author": "Campaigner Studios",
   "license": "MIT",
@@ -19,8 +19,8 @@
     "electron-builder": "^26.15.3"
   },
   "build": {
-    "appId": "com.campaignerstudios.detail",
-    "productName": "Detail",
+    "appId": "com.campaignerstudios.caredetail",
+    "productName": "CareDetail",
     "files": [
       "main.js",
       "preload.js",
@@ -52,7 +52,7 @@
       "createStartMenuShortcut": true
     },
     "dmg": {
-      "title": "Detail 0.85.0 — Campaigner Studios"
+      "title": "CareDetail 0.85.0 — Campaigner Studios"
     }
   }
 }
