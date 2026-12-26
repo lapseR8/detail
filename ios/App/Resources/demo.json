@@ -1,0 +1,381 @@
+{
+ "format": "detail.publish",
+ "formatVersion": 1,
+ "org": {
+  "id": "demo",
+  "name": "Sample Coffee House"
+ },
+ "product": {
+  "id": "cafe",
+  "name": "CafeDetail",
+  "accent": "#e0a458"
+ },
+ "vocab": {
+  "person": "Team member",
+  "people": "Team",
+  "shift": "Shift",
+  "area": "Area",
+  "position": "Station"
+ },
+ "title": "CAFE SCHEDULE",
+ "week": "2026-12-21",
+ "timeZone": "America/Chicago",
+ "version": 1,
+ "publishedAt": "2026-12-26T00:00:00Z",
+ "me": "w88s4a5",
+ "people": [
+  {
+   "id": "w88s4a5",
+   "name": "Rosa Lindqvist",
+   "color": "#c79ac2"
+  },
+  {
+   "id": "cbgkbma",
+   "name": "Jamal Pruitt",
+   "color": "#a8d5a0"
+  },
+  {
+   "id": "lo6vdek",
+   "name": "Wren Abara",
+   "color": "#a9c0ea"
+  },
+  {
+   "id": "n6u5r68",
+   "name": "Milo Hatch",
+   "color": "#e79a8f"
+  },
+  {
+   "id": "ridtsab",
+   "name": "Ines Calloway",
+   "color": "#f5dd8e"
+  },
+  {
+   "id": "cgjf1ai",
+   "name": "Beck Tran",
+   "color": "#9fd8d8"
+  },
+  {
+   "id": "06sabbo",
+   "name": "Noor Vance",
+   "color": "#e3b7e0"
+  }
+ ],
+ "areas": [],
+ "positions": [
+  {
+   "id": "lead",
+   "name": "Shift lead"
+  },
+  {
+   "id": "bar",
+   "name": "Bar"
+  },
+  {
+   "id": "register",
+   "name": "Register"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen"
+  }
+ ],
+ "shifts": [
+  {
+   "id": "p0tp1ub",
+   "personId": "w88s4a5",
+   "start": "2026-12-21T05:30",
+   "end": "2026-12-21T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "di7gxxq",
+   "personId": "lo6vdek",
+   "start": "2026-12-21T06:00",
+   "end": "2026-12-21T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "yxg45ax",
+   "personId": "cgjf1ai",
+   "start": "2026-12-21T07:00",
+   "end": "2026-12-21T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "2a4ghb2",
+   "personId": "cbgkbma",
+   "start": "2026-12-21T12:00",
+   "end": "2026-12-21T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "gc3gc8v",
+   "personId": "n6u5r68",
+   "start": "2026-12-21T12:00",
+   "end": "2026-12-21T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "uo9mojs",
+   "personId": "w88s4a5",
+   "start": "2026-12-22T05:30",
+   "end": "2026-12-22T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "id5oxao",
+   "personId": "lo6vdek",
+   "start": "2026-12-22T06:00",
+   "end": "2026-12-22T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "t2o7azc",
+   "personId": "cgjf1ai",
+   "start": "2026-12-22T07:00",
+   "end": "2026-12-22T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "d2r4lon",
+   "personId": "cbgkbma",
+   "start": "2026-12-22T12:00",
+   "end": "2026-12-22T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "lvtwql3",
+   "personId": "n6u5r68",
+   "start": "2026-12-22T12:00",
+   "end": "2026-12-22T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "h1e8mao",
+   "personId": "w88s4a5",
+   "start": "2026-12-23T05:30",
+   "end": "2026-12-23T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "u8y94mk",
+   "personId": "lo6vdek",
+   "start": "2026-12-23T06:00",
+   "end": "2026-12-23T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "c7s6hq9",
+   "personId": "cgjf1ai",
+   "start": "2026-12-23T07:00",
+   "end": "2026-12-23T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "m89nn47",
+   "personId": "cbgkbma",
+   "start": "2026-12-23T12:00",
+   "end": "2026-12-23T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "hqt8cb0",
+   "personId": "ridtsab",
+   "start": "2026-12-23T12:00",
+   "end": "2026-12-23T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "u7ccjvp",
+   "personId": "w88s4a5",
+   "start": "2026-12-24T05:30",
+   "end": "2026-12-24T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "sdzambc",
+   "personId": "lo6vdek",
+   "start": "2026-12-24T06:00",
+   "end": "2026-12-24T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "axc88rt",
+   "personId": "cgjf1ai",
+   "start": "2026-12-24T07:00",
+   "end": "2026-12-24T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "sz5ld73",
+   "personId": "06sabbo",
+   "start": "2026-12-24T12:00",
+   "end": "2026-12-24T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "uxzgbru",
+   "personId": "n6u5r68",
+   "start": "2026-12-24T12:00",
+   "end": "2026-12-24T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "j20vhn6",
+   "personId": "w88s4a5",
+   "start": "2026-12-25T05:30",
+   "end": "2026-12-25T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "ufqbu4w",
+   "personId": "lo6vdek",
+   "start": "2026-12-25T06:00",
+   "end": "2026-12-25T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "7o6avki",
+   "personId": "cgjf1ai",
+   "start": "2026-12-25T07:00",
+   "end": "2026-12-25T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "yilhyy8",
+   "personId": "06sabbo",
+   "start": "2026-12-25T12:00",
+   "end": "2026-12-25T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "1750ppb",
+   "personId": "n6u5r68",
+   "start": "2026-12-25T12:00",
+   "end": "2026-12-25T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "mcwqy6y",
+   "personId": "06sabbo",
+   "start": "2026-12-26T05:30",
+   "end": "2026-12-26T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "0nj8fo2",
+   "personId": "ridtsab",
+   "start": "2026-12-26T06:00",
+   "end": "2026-12-26T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "cka1nhy",
+   "personId": "cgjf1ai",
+   "start": "2026-12-26T07:00",
+   "end": "2026-12-26T12:00",
+   "positionId": "kitchen",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "riw6llc",
+   "personId": "cbgkbma",
+   "start": "2026-12-26T12:00",
+   "end": "2026-12-26T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "6mv2tmp",
+   "personId": "n6u5r68",
+   "start": "2026-12-26T12:00",
+   "end": "2026-12-26T17:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "qaz6u7q",
+   "personId": "06sabbo",
+   "start": "2026-12-27T05:30",
+   "end": "2026-12-27T12:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "qr2ux5g",
+   "personId": "ridtsab",
+   "start": "2026-12-27T06:00",
+   "end": "2026-12-27T12:00",
+   "positionId": "bar",
+   "areaId": null,
+   "details": []
+  },
+  {
+   "id": "trgmps9",
+   "personId": "cbgkbma",
+   "start": "2026-12-27T12:00",
+   "end": "2026-12-27T18:00",
+   "positionId": "lead",
+   "areaId": null,
+   "details": []
+  }
+ ]
+}
