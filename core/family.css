@@ -31,7 +31,7 @@ body.family #team-popover{max-height:calc(100vh - 16px);overflow-y:auto;}
 .fam-cover small{display:block;color:var(--muted);font-size:10.5px;}
 #fam-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(8,11,20,.62);padding:20px;}
 #fam-modal.open{display:flex;}
-.fam-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:min(980px,100%);min-width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.fam-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:min(1140px,100%);min-width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.5);}
 .fam-card header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 20px;border-bottom:1px solid var(--line);}
 .fam-card h2{font-size:17px;margin:0;}
 .fam-card .body{padding:18px 20px;overflow:auto;font-size:13px;line-height:1.5;}
@@ -41,6 +41,7 @@ body.family #team-popover{max-height:calc(100vh - 16px);overflow-y:auto;}
 .fam-card h4{margin:18px 0 8px;font-size:12px;color:var(--muted);}
 .fam-card input:not([type=checkbox]):not([type=color]),.fam-card select{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;background:var(--panel-2);color:var(--ink);color-scheme:dark;}
 .fam-card input[type=number]{width:76px;}
+.fam-form > input{justify-self:start;}
 .fam-card table{border-collapse:collapse;width:100%;}
 .fam-card th{font-size:11px;color:var(--muted);text-align:left;font-weight:700;padding:5px 8px 5px 0;white-space:nowrap;}
 .fam-card td{padding:5px 8px 5px 0;border-top:1px solid var(--line);vertical-align:middle;}
