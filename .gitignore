@@ -8,9 +8,7 @@ dist/
 # they're 100MB+ and GitHub hard-rejects anything over that. Never track these.
 *.dmg
 
-# Old branded .dmg's kept for reference, not source — see CLAUDE.md's
-# 2026-07-19 cleanup audit for why these were kept locally instead of deleted.
-# Excluded from git regardless: 182MB of binaries with no diff value.
+# Old .dmg files kept locally for reference, not source
 archive/
 
 # OS cruft
@@ -25,5 +23,17 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Dev-only, not for public repo (contains internal history/employer refs)
+# Local AI notes and settings
 CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Personal data: schedules, backups, exported files, secrets
+detail-schedule-data.json
+detail-team-data.json
+*-backups/
+*-publish.json
+*-requests.json
+*.bundle
+.env
+.env.*
